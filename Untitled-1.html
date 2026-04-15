@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Kavien</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;1,600&display=swap');
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #ffffff;
+            color: #1a1a1a;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* Loading Slide */
+        .progress-container {
+            width: 100%; height: 6px; background: #f0f0f0;
+            position: relative; margin-top: 20px; border-radius: 10px;
+        }
+        .progress-bar {
+            width: 0%; height: 100%; background: #000;
+            position: relative; transition: width 5s linear;
+        }
+        .walking-heart {
+            position: absolute; right: -12px; top: -28px;
+            font-size: 24px; animation: bounce 0.5s infinite alternate;
+        }
+        @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+
+        /* ENVELOPE ADVANCED */
+        .envelope-container {
+            position: relative;
+            width: 280px;
+            height: 180px;
+            margin: 100px auto 0;
+            perspective: 1000px;
+        }
+
+        .envelope-wrapper {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+            background: #ebebeb;
+            border-radius: 0 0 5px 5px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        /* Bagian Depan Amplop (Mulut Amplop Bawah) */
+        .envelope-front {
+            position: absolute;
+            bottom: 0;
+            width: 0; height: 0;
+            border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            border-bottom: 100px solid #fdfdfd;
+            z-index: 30;
+        }
+
+        .envelope-side {
+            position: absolute;
+            bottom: 0;
+            width: 0; height: 0;
+            border-top: 90px solid transparent;
+            border-bottom: 90px solid transparent;
+            border-left: 140px solid #f5f5f5;
+            z-index: 25;
+        }
+
+        /* Penutup Atas */
+        .flap {
+            position: absolute;
+            top: 0; left: 0;
+            width: 0; height: 0;
+            border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            border-top: 110px solid #d1d1d1;
+            transform-origin: top;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 40;
+        }
+
+        /* Kertas Surat */
+        .letter {
+            position: absolute;
+            bottom: 10px;
+            left: 20px;
+            width: 240px;
+            height: 160px;
+            background: #fff;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 5; /* Di dalam amplop */
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.5;
+        }
+
+        /* ANIMASI BUKA */
+        .open .flap {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .open .letter {
+            transform: translateY(-160px) scale(1.1);
+            z-index: 35; /* Muncul ke paling depan */
+            opacity: 1;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .stamp {
+            position: absolute;
+            top: 80px; left: 120px;
+            font-size: 40px;
+            z-index: 50;
+            cursor: pointer;
+            transition: 0.3s;
+            filter: drop-shadow(0 4px 5px rgba(0,0,0,0.2));
+        }
+        .open .stamp { opacity: 0; transform: scale(0); }
+
+        /* HEBOOOOH HEART RAIN */
+        .heart-rain {
+            position: fixed; top: -100px; pointer-events: none; z-index: 100;
+            animation: fall linear forwards;
+        }
+        @keyframes fall { 
+            0% { transform: translateY(0) rotate(0deg) scale(0.5); }
+            100% { transform: translateY(120vh) rotate(720deg) scale(1.5); }
+        }
+
+        .hidden-section { display: none !important; }
+        .shake-red { animation: shake 0.4s both; background-color: rgba(255, 0, 0, 0.1) !important; }
+        @keyframes shake { 0%, 100% { transform: translate(0); } 25% { transform: translate(-8px); } 75% { transform: translate(8px); } }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-6">
+
+    <div id="loginPage" class="w-full max-w-sm text-center space-y-10">
+        <div class="text-6xl animate-bounce">🖤</div>
+        <div class="space-y-6">
+            <input type="text" id="username" placeholder="Username" class="border-b border-black w-full p-2 text-center outline-none tracking-widest bg-transparent">
+            <input type="password" id="password" placeholder="Password" class="border-b border-black w-full p-2 text-center outline-none tracking-widest bg-transparent">
+            <button onclick="checkLogin()" class="w-full py-4 bg-black text-white text-xs tracking-[0.3em] uppercase font-bold">Sign In</button>
+        </div>
+        <button onclick="rain(100)" class="text-xs font-black uppercase tracking-tighter border-2 border-black px-4 py-1 hover:bg-black hover:text-white transition">EXPLODE HEARTS</button>
+    </div>
+
+    <div id="loadingPage" class="hidden-section w-full max-w-sm text-center">
+        <img src="https://legacy.kpopping.com/8a/0/260105-Cortis-Instagram-Update-Juhoon-Seonghyeon-documents-1.jpeg" 
+             class="w-full aspect-square object-cover mb-8 grayscale rounded-lg shadow-2xl border-4 border-black">
+        <div class="progress-container">
+            <div id="pbar" class="progress-bar"><span class="walking-heart">🖤</span></div>
+        </div>
+        <p class="mt-8 text-xs font-bold uppercase tracking-[0.5em] animate-pulse">Loading this love for Kavien</p>
+    </div>
+
+    <div id="selectionPage" class="hidden-section w-full max-w-sm text-center">
+        <h1 class="text-3xl font-serif italic mb-16">Who does Kavien love?</h1>
+        <div class="grid grid-cols-1 gap-6">
+            <button onclick="goToFinal()" class="py-5 border-2 border-black text-sm font-bold uppercase tracking-widest hover:bg-black hover:text-white transition">Arsene</button>
+            <button id="mospitBtn" onclick="wrongChoice()" class="py-5 border-2 border-black text-sm font-bold uppercase tracking-widest">Mospit</button>
+        </div>
+    </div>
+
+    <div id="finalPage" class="hidden-section w-full max-w-sm text-center">
+        <div class="envelope-container" id="mainEnvelope">
+            <div class="flap"></div>
+            <div class="envelope-wrapper">
+                <div class="envelope-side"></div>
+                <div class="envelope-front"></div>
+            </div>
+            <div class="stamp" onclick="openLetter()">🖤</div>
+            <div class="letter">
+                <h2 id="clock" class="text-3xl font-serif mb-4 text-black border-b border-black pb-2">00:00:00</h2>
+                <p class="text-[12px] font-black uppercase tracking-widest leading-relaxed text-zinc-700">
+                    I LOVE YOU ALWAYS,<br>
+                    <span class="text-black text-lg">MY KAVIEN</span>
+                </p>
+            </div>
+        </div>
+        <p id="hint" class="mt-24 text-xs font-bold uppercase tracking-widest animate-pulse opacity-60">Open your message</p>
+    </div>
+
+    <script>
+        function updateTime() {
+            const now = new Date();
+            const h = String(now.getHours()).padStart(2, '0');
+            const m = String(now.getMinutes()).padStart(2, '0');
+            const s = String(now.getSeconds()).padStart(2, '0');
+            if(document.getElementById('clock')) document.getElementById('clock').innerText = `${h}:${m}:${s}`;
+        }
+        setInterval(updateTime, 1000);
+
+        window.checkLogin = function() {
+            if(document.getElementById('username').value === 'kavien' && 
+               document.getElementById('password').value === 'arsenefaxon') {
+                showPage('loadingPage');
+                setTimeout(() => document.getElementById('pbar').style.width = '100%', 100);
+                setTimeout(() => showPage('selectionPage'), 5200);
+            } else { alert('Access Denied.'); }
+        };
+
+        window.showPage = function(id) {
+            ['loginPage', 'loadingPage', 'selectionPage', 'finalPage'].forEach(p => 
+                document.getElementById(p).classList.add('hidden-section'));
+            document.getElementById(id).classList.remove('hidden-section');
+        };
+
+        window.wrongChoice = function() {
+            document.body.classList.add('shake-red');
+            document.getElementById('mospitBtn').style.display = 'none';
+            setTimeout(() => document.body.classList.remove('shake-red'), 500);
+        };
+
+        window.goToFinal = function() {
+            showPage('finalPage');
+            updateTime();
+        };
+
+        window.openLetter = function() {
+            document.getElementById('mainEnvelope').classList.add('open');
+            document.getElementById('hint').style.display = 'none';
+            rain(150); // Hujan hati super banyak
+        };
+
+        window.rain = function(num) {
+            for(let i=0; i<num; i++) {
+                setTimeout(() => {
+                    const h = document.createElement('div');
+                    h.innerHTML = Math.random() > 0.5 ? '🖤' : '❤️';
+                    h.className = 'heart-rain';
+                    h.style.left = Math.random() * 100 + 'vw';
+                    h.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                    h.style.animationDuration = (Math.random() * 2 + 1) + 's';
+                    document.body.appendChild(h);
+                    setTimeout(() => h.remove(), 3000);
+                }, i * 50);
+            }
+        };
+    </script>
+</body>
+</html>
